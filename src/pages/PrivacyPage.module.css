@@ -1,0 +1,16 @@
+.privacy-copy {
+  max-width: 850px;
+}
+
+.privacy-copy h2 {
+  margin-block: 32px 10px;
+  font-size: 26px;
+}
+
+.privacy-copy p {
+  margin-top: 8px;
+}
+
+.privacy-copy :global(.text-link) {
+  margin-top: 30px;
+}

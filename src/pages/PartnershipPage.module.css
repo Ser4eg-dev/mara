@@ -1,0 +1,41 @@
+.partnership-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.partnership-grid--page {
+  grid-column: 1 / -1;
+}
+
+.partnership-page__photo {
+  min-height: 400px;
+}
+
+.partnership-page__text {
+  align-self: center;
+  padding: 10px 22px;
+}
+
+.partnership-page__text > p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.partnership-page__text :global(.button) {
+  margin-top: 18px;
+}
+
+.partnership-page__text :global(.demo-notice) {
+  margin-block: 18px;
+}
+
+@media (max-width: 760px) {
+  .partnership-page__photo {
+    min-height: 280px;
+  }
+
+  .partnership-page__text {
+    padding: 5px;
+  }
+}

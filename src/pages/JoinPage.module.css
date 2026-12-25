@@ -1,0 +1,149 @@
+.recruiting-intro {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: start;
+  gap: 36px;
+}
+
+.recruiting-intro :global(.section-heading) {
+  display: block;
+}
+
+.recruiting-photo {
+  min-height: 630px;
+}
+
+.recruiting-form-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  align-items: start;
+  gap: 25px;
+}
+
+.recruiting-form-layout :global(.section-heading) {
+  display: block;
+}
+
+.recruiting-form-layout :global(.candidate-form) {
+  margin-top: 24px;
+}
+
+.recruiting-side-note {
+  position: sticky;
+  top: 150px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface-section);
+}
+
+.recruiting-side-note p {
+  margin-block: 12px 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .recruiting-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiting-photo {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 760px) {
+  .recruiting-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiting-side-note {
+    position: static;
+  }
+}
+
+.recruiting-cover__photo {
+  min-height: 0;
+  aspect-ratio: 2.35;
+}
+
+.recruiting-cover :global(.demo-notice) {
+  margin-bottom: 0;
+}
+
+.recruiting-intro {
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
+  gap: 42px;
+}
+
+.recruiting-criteria__count {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.recruiting-criteria :global(.subheading) {
+  margin-top: 20px;
+}
+
+.recruiting-form-layout {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px;
+}
+
+.recruiting-form-layout__copy {
+  align-self: start;
+}
+
+.recruiting-form-layout__form {
+  display: grid;
+  gap: 16px;
+}
+
+.recruiting-form__photo {
+  min-height: 0;
+  aspect-ratio: 2.4;
+}
+
+.recruiting-form-layout .recruiting-side-note {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.recruiting-side-note p {
+  font-size: 13px;
+}
+
+@media (max-width: 1050px) {
+  .recruiting-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiting-form-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .recruiting-cover__photo {
+    aspect-ratio: 1.6;
+  }
+
+  .recruiting-intro {
+    gap: 25px;
+  }
+
+  .recruiting-form-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .recruiting-form-layout__form {
+    gap: 12px;
+  }
+
+  .recruiting-form__photo {
+    aspect-ratio: 1.8;
+  }
+}

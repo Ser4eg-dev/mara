@@ -1,0 +1,30 @@
+.back-to-top {
+  width: 48px;
+  height: 48px;
+  position: fixed;
+  z-index: 9;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 6px 22px #0007;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  background: var(--accent-hover);
+}
+
+@media (max-width: 760px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+}

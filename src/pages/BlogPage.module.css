@@ -1,0 +1,117 @@
+.blog-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+  gap: 45px;
+  margin-block: 30px 60px;
+}
+
+.blog-featured__main {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 22px;
+}
+
+.blog-featured__main :global(.photo-panel) {
+  min-height: 350px;
+}
+
+.blog-featured__main-copy {
+  padding: 12px;
+}
+
+.blog-featured__main-copy h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.blog-featured__main-copy p {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.blog-featured__main-copy :global(.text-link) {
+  margin-top: 20px;
+}
+
+.editorial-picks {
+  display: grid;
+  align-content: start;
+}
+
+.editorial-picks > :global(.eyebrow) {
+  padding-bottom: 14px;
+}
+
+.editorial-pick {
+  padding-block: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.editorial-pick :global(.story-card__meta) {
+  justify-content: flex-start;
+  font-size: 8px;
+}
+
+.editorial-pick h3 {
+  margin-top: 7px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.editorial-pick h3 a:hover {
+  color: var(--accent-hover);
+}
+
+.editorial-pick p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.editorial-pick :global(.text-link) {
+  margin-top: 8px;
+}
+
+@media (max-width: 1050px) {
+  .blog-featured {
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+    gap: 24px;
+  }
+
+  .blog-featured__main {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-featured__main :global(.photo-panel) {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 760px) {
+  .blog-featured {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-block: 22px 40px;
+  }
+
+  .blog-featured__main {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .blog-featured__main :global(.photo-panel) {
+    min-height: 230px;
+  }
+
+  .blog-featured__main-copy {
+    padding: 2px 0;
+  }
+
+  .editorial-pick h3 {
+    font-size: 18px;
+  }
+}

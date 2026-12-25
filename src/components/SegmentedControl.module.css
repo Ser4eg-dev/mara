@@ -1,0 +1,20 @@
+.segmented-control {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.segmented-control button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 9px var(--font-mono);
+}
+
+.segmented-control button:global(.is-active) {
+  background: var(--accent);
+  color: #fff;
+}

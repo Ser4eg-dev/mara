@@ -1,0 +1,134 @@
+.story-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.story-card__image {
+  min-height: 220px;
+  aspect-ratio: 1.6;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+
+.story-card__image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #090a0b55);
+  content: '';
+}
+
+.story-card__image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.story-card:hover .story-card__image img {
+  transform: scale(1.035);
+}
+
+.story-card__arrow {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 13px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff70;
+  font-size: 14px;
+}
+
+.story-card__body {
+  padding: 20px;
+}
+
+.story-card h3 {
+  margin-top: 12px;
+  font-size: 19px;
+  line-height: 1.28;
+}
+
+.story-card h3 a:hover {
+  color: var(--accent-hover);
+}
+
+.story-card p {
+  margin-top: 9px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.story-card :global(.text-link) {
+  margin-top: 20px;
+}
+
+.story-card--featured {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  grid-column: auto;
+}
+
+.story-card--featured .story-card__image {
+  height: 100%;
+  min-height: 320px;
+  aspect-ratio: auto;
+}
+
+.story-card--featured .story-card__body {
+  align-self: center;
+  padding: 28px;
+}
+
+.story-card--featured h3 {
+  font-size: 27px;
+}
+
+.story-card--featured p {
+  font-size: 14px;
+}
+
+@media (max-width: 1050px) {
+  .story-card--featured {
+    grid-template-columns: 1fr;
+  }
+
+  .story-card--featured .story-card__image {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 760px) {
+  .story-card--featured {
+    grid-template-columns: 1fr;
+  }
+
+  .story-card--featured .story-card__image {
+    min-height: 240px;
+  }
+
+  .story-card--featured h3 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 390px) {
+  .story-card__image {
+    min-height: 180px;
+  }
+}
+
+.story-card--featured .story-card__body {
+  padding: 25px;
+}
+
+.story-card h3 {
+  font-weight: 500;
+}

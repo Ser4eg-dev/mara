@@ -1,0 +1,62 @@
+.module-chart {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.module-chart__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.75fr) minmax(100px, 1fr) 42px;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+}
+
+.module-chart__track {
+  height: 6px;
+  background: var(--surface-muted);
+}
+
+.module-chart__bar {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+}
+
+.module-chart__bar--2 {
+  background: #c75259;
+}
+
+.module-chart__bar--3 {
+  background: #858991;
+}
+
+.module-chart__bar--4 {
+  background: #c9c9c6;
+}
+
+.module-chart__row strong {
+  font: 11px var(--font-mono);
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .module-chart__row {
+    grid-template-columns: minmax(100px, 0.8fr) minmax(60px, 1fr) 34px;
+    gap: 9px;
+    font-size: 9px;
+  }
+}
+
+.module-chart__hours {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .module-chart__hours {
+    grid-column: 2 / 4;
+    display: block;
+    color: var(--text-secondary);
+    font: 9px var(--font-mono);
+  }
+}

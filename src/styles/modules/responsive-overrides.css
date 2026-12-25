@@ -1,0 +1,101 @@
+@media (max-width: 1050px) {
+  .container {
+    width: min(100% - 64px, 920px);
+    margin-inline: auto;
+  }
+  .principle-strip {
+    min-height: 162px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    padding: 20px 64px;
+  }
+  .principle-strip > .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .principle-strip__item {
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 9px;
+  }
+  .principle-strip__item::before {
+    color: var(--accent);
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+  }
+  #news .stories-grid--three {
+    grid-template-columns: 1fr;
+  }
+  #news .story-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  #news .story-card__image {
+    min-height: 0;
+    aspect-ratio: 1.55;
+  }
+  #news .story-card__body {
+    align-self: center;
+    padding: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .principle-strip {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 28px 20px 20px;
+  }
+  .principle-strip > .eyebrow {
+    grid-column: auto;
+    margin-bottom: 13px;
+  }
+  .principle-strip__item {
+    min-height: 40px;
+    gap: 20px;
+    padding: 0;
+    font-size: 9px;
+  }
+  #news .story-card__body {
+    padding: 12px;
+  }
+  #news .story-card__meta {
+    flex-wrap: wrap;
+    font-size: 7px;
+  }
+  #news .story-card h3 {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  #news .story-card p {
+    margin-top: 6px;
+    font-size: 10px;
+  }
+}
+@media (min-width: 761px) {
+  .hero,
+  .principle-strip {
+    width: min(1312px, calc(100% - 128px));
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .hero,
+  .principle-strip {
+    width: min(920px, calc(100% - 64px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

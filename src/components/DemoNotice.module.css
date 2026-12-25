@@ -1,0 +1,42 @@
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-block: 20px;
+  padding: 13px 15px;
+  border: 1px solid #e51c2a45;
+  background: #e51c2a0a;
+  color: var(--text-secondary);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.demo-notice__mark {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.demo-notice {
+  align-items: flex-start;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.demo-notice__copy {
+  display: grid;
+  gap: 5px;
+}
+
+.demo-notice__label {
+  color: var(--accent);
+  font: 9px var(--font-mono);
+  letter-spacing: 0.09em;
+}

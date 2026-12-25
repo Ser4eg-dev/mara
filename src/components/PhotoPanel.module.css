@@ -1,0 +1,45 @@
+.photo-panel {
+  min-height: 260px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+
+.photo-panel::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #090a0bd9);
+  content: '';
+  pointer-events: none;
+}
+
+.photo-panel img {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.photo-panel__label,
+.photo-panel__credit {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  font: 9px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.photo-panel__label {
+  bottom: 18px;
+  color: var(--text-primary);
+}
+
+.photo-panel__credit {
+  right: 18px;
+  bottom: 18px;
+  left: auto;
+  color: var(--text-secondary);
+}

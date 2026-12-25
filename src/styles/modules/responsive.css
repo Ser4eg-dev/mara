@@ -1,0 +1,154 @@
+@media (max-width: 1050px) {
+  .container {
+    width: min(100% - 48px, 920px);
+  }
+  .direction-grid--four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mission-grid,
+  .about-mission,
+  .about-values {
+    gap: 28px;
+  }
+  .stories-grid--three,
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 36px, 560px);
+  }
+  html {
+    scroll-padding-top: 80px;
+  }
+  h1,
+  .hero-copy h1 {
+    font-size: clamp(38px, 12vw, 76px);
+  }
+  .principle-strip {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 14px;
+  }
+  .principle-strip > .eyebrow {
+    margin-bottom: 7px;
+  }
+  .principle-strip__item {
+    padding: 9px 0;
+    border: 0;
+    font-size: 9px;
+  }
+  .section {
+    padding-block: 66px;
+  }
+  .mission-grid,
+  .about-mission,
+  .about-values,
+  .home-analytics,
+  .contact-preview,
+  .contact-page {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .mission-photo,
+  .about-mission__photo,
+  .about-values .photo-panel {
+    min-height: 300px;
+  }
+  .direction-grid,
+  .direction-grid--four,
+  .stories-grid,
+  .stories-grid--three,
+  .archive-grid,
+  .partnership-grid,
+  .partnership-grid--page {
+    grid-template-columns: 1fr;
+  }
+  .direction-card {
+    min-height: 180px;
+  }
+  .direction-card h3 {
+    margin-top: 24px;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .analytics-panel {
+    padding: 19px;
+  }
+  .analytics-panel__top {
+    flex-direction: column;
+  }
+  .analytics-panel h2 {
+    font-size: 24px;
+  }
+  .module-chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .module-chips span {
+    font-size: 9px;
+  }
+  .recruitment-preview {
+    grid-template-columns: 1fr;
+  }
+  .journey-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .join-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 28px 22px;
+  }
+  .join-panel h2 {
+    font-size: 36px;
+  }
+  .privacy-page__title {
+    font-size: clamp(30px, 9.2vw, 72px);
+  }
+  .page-hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .training-grid {
+    grid-template-columns: 1fr;
+  }
+  .training-card {
+    min-height: 170px;
+  }
+  .faq-section {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .blog-feature,
+  .blog-feature--page {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 14px;
+  }
+  .blog-feature__photo,
+  .blog-feature--page .photo-panel {
+    min-height: 265px;
+  }
+  .blog-feature > div:last-child {
+    padding: 8px;
+  }
+  .blog-feature h2,
+  .blog-feature h3 {
+    font-size: 32px;
+  }
+  .partnership-cta,
+  .partnership-page {
+    grid-template-columns: 1fr;
+  }
+  .contact-preview__photo,
+  .contact-page__photo {
+    min-height: 300px;
+  }
+}
+@media (max-width: 390px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+}

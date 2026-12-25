@@ -1,0 +1,17 @@
+.partnership-card {
+  min-height: 190px;
+  padding: 23px;
+  border: 1px solid var(--border);
+  background: var(--surface-section);
+}
+
+.partnership-card h3 {
+  margin-top: 35px;
+  font-size: 19px;
+}
+
+.partnership-card p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
