@@ -1,44 +1,42 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import BackToTop from './BackToTop.jsx'
+import QuickContact from './QuickContact.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import SiteHeader from './SiteHeader.jsx'
-import { blogItems, newsItems } from '../../data/content.js'
-
-const pageTitles = {
-  '/': 'MARA — Батальйон безпілотних систем',
-  '/about': 'Про нас — MARA',
-  '/news': 'Новини — MARA',
-  '/analytics': 'Аналітика — MARA',
-  '/blog': 'Блог — MARA',
-  '/join': 'Рекрутинг — MARA',
-  '/recruiting': 'Рекрутинг — MARA',
-  '/partnership': 'Партнерство — MARA',
-  '/contact': 'Контакти — MARA',
-  '/privacy': 'Політика конфіденційності — MARA',
-}
+import { getSeo } from '../../data/seo.js'
 
 function SiteLayout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    const story = pathname.startsWith('/blog/')
-      ? [...blogItems, ...newsItems].find((item) => pathname === `/blog/${item.slug}`)
-      : undefined
-    document.title = story
-      ? `${story.title} — MARA`
-      : pageTitles[pathname] ?? 'Сторінку не знайдено — MARA'
+    const path = pathname.replace(/\/+$/, '') || '/'
+    const { title, description } = getSeo(path)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    // The canonical tag only exists in the production build.
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.href = new URL(path, canonical.href).href
+  }, [pathname])
+
+  // `key` re-runs the scroll when the same link (e.g. /#apply) is clicked again.
+  useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
 
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      const target = document.getElementById(hash.slice(1))
+      target?.scrollIntoView({ behavior: 'smooth' })
+      // Focus shows a result even when the form is already on screen; skipped on touch to keep the keyboard closed.
+      if (window.matchMedia('(pointer: fine)').matches) {
+        target?.querySelector('form input')?.focus({ preventScroll: true })
+      }
     })
 
     return () => window.cancelAnimationFrame(frame)
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 
   useEffect(() => {
     if (
@@ -56,7 +54,8 @@ function SiteLayout() {
         entry.target.classList.add('is-revealed')
         currentObserver.unobserve(entry.target)
       })
-    }, { threshold: 0.12 })
+      // A ratio threshold would never be met by sections much taller than the viewport.
+    }, { threshold: 0, rootMargin: '0px 0px -48px 0px' })
 
     sections.forEach((section) => {
       section.classList.add('scroll-reveal')
@@ -75,6 +74,7 @@ function SiteLayout() {
       </main>
       <SiteFooter />
       <BackToTop />
+      <QuickContact />
     </>
   )
 }

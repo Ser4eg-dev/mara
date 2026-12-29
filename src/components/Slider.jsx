@@ -3,12 +3,13 @@ import styles from './Slider.module.css'
 import { ButtonLink } from './Button.jsx'
 import { heroSlides } from '../data/content.js'
 
+function titleLines(title) {
+  return title.split('. ').map((line, index, lines) => (index < lines.length - 1 ? `${line}.` : line))
+}
+
 function Slider() {
   const [activeIndex, setActiveIndex] = useState(0)
   const slide = heroSlides[activeIndex]
-  const titleLines = slide.title.split('. ').map((line, index, lines) => (
-    index < lines.length - 1 ? `${line}.` : line
-  ))
   const touchStart = useRef(null)
 
   function showSlide(index) {
@@ -51,18 +52,29 @@ function Slider() {
       onKeyDown={handleKeyDown}
     >
       <div className={`hero-copy ${styles['hero-copy']}`}>
-        <div className="eyebrow">{slide.eyebrow}</div>
-        <h1>
-          {titleLines.map((line, index) => (
-            <span
-              className={index === titleLines.length - 1 ? `hero-title__accent ${styles['hero-title__accent']}` : ''}
-              key={line}
-            >
-              {line}
-            </span>
-          ))}
-        </h1>
-        <p>{slide.description}</p>
+        {/* All slides share one grid cell, so the tallest one sets a constant height. */}
+        {heroSlides.map((item, index) => {
+          const isActive = index === activeIndex
+          const Title = isActive ? 'h1' : 'div'
+          const lines = titleLines(item.title)
+
+          return (
+            <div className={styles['hero-slide']} aria-hidden={isActive ? undefined : true} key={item.eyebrow}>
+              <div className="eyebrow">{item.eyebrow}</div>
+              <Title className={styles['hero-title']}>
+                {lines.map((line, lineIndex) => (
+                  <span
+                    className={lineIndex === lines.length - 1 ? `hero-title__accent ${styles['hero-title__accent']}` : ''}
+                    key={line}
+                  >
+                    {line}
+                  </span>
+                ))}
+              </Title>
+              <p>{item.description}</p>
+            </div>
+          )
+        })}
         <div className={`hero-actions ${styles['hero-actions']}`}>
           <ButtonLink to="/join">Знайти свою роль <span aria-hidden="true">↗</span></ButtonLink>
           <ButtonLink variant="secondary" to="/about">Про підрозділ <span aria-hidden="true">↗</span></ButtonLink>
@@ -85,7 +97,8 @@ function Slider() {
           />
           <div className={`hero-media__shade ${styles['hero-media__shade']}`} aria-hidden="true" />
         </div>
-        <div className={`slider-controls ${styles['slider-controls']}`} role="group" aria-label="Керування слайдером">
+      </div>
+      <div className={`slider-controls ${styles['slider-controls']}`} role="group" aria-label="Керування слайдером">
           <span className={`slider-count ${styles['slider-count']}`} aria-live="polite">
             {String(activeIndex + 1).padStart(2, '0')}
             <span>/</span>
@@ -108,7 +121,6 @@ function Slider() {
             <button type="button" aria-label="Наступний слайд" onClick={() => showSlide(activeIndex + 1)}>→</button>
           </div>
         </div>
-      </div>
       <div className={`hero-media__caption ${styles['hero-media__caption']}`}>
         <span className={`hero-media__label ${styles['hero-media__label']}`}>{slide.imageLabel}</span>
         <span className={`hero-media__source ${styles['hero-media__source']}`}>{slide.imageSource}</span>

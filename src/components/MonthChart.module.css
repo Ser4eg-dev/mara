@@ -15,7 +15,7 @@
   flex-direction: column;
   justify-content: space-between;
   color: var(--text-secondary);
-  font: 9px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
 }
 
 .month-chart__bars {
@@ -34,7 +34,7 @@
   justify-content: flex-end;
   gap: 7px;
   color: var(--text-secondary);
-  font: 9px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
 }
 
 .month-chart__item > span:first-child {

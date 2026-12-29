@@ -11,7 +11,7 @@
   border: 0;
   background: transparent;
   color: var(--text-secondary);
-  font: 9px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
 }
 
 .segmented-control button:global(.is-active) {

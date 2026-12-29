@@ -8,7 +8,7 @@
   border: 1px solid transparent;
   background: var(--accent);
   color: #fff;
-  font-size: 11px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.015em;
   text-align: center;

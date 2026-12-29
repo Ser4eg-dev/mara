@@ -7,13 +7,13 @@
 
 .role-card h3 {
   margin-top: 22px;
-  font-size: 16px;
+  font-size: var(--text-lg);
 }
 
 .role-card p {
   margin-top: 5px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 760px) {

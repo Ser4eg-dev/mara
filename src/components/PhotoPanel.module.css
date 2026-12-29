@@ -23,23 +23,12 @@
   object-fit: cover;
 }
 
-.photo-panel__label,
-.photo-panel__credit {
+.photo-panel__label {
   position: absolute;
   z-index: 1;
+  bottom: 18px;
   left: 18px;
-  font: 9px var(--font-mono);
-  letter-spacing: 0.1em;
-}
-
-.photo-panel__label {
-  bottom: 18px;
   color: var(--text-primary);
-}
-
-.photo-panel__credit {
-  right: 18px;
-  bottom: 18px;
-  left: auto;
-  color: var(--text-secondary);
+  font: var(--text-2xs) var(--font-mono);
+  letter-spacing: 0.1em;
 }

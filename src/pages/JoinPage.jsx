@@ -1,108 +1,131 @@
-import styles from './JoinPage.module.css'
-import PageHero from '../components/PageHero.jsx'
-import { ButtonLink } from '../components/Button.jsx'
-import { Link } from 'react-router-dom'
-import DemoCandidateForm from '../components/DemoCandidateForm.jsx'
-import DemoNotice from '../components/DemoNotice.jsx'
-import FaqList from '../components/FaqList.jsx'
-import JourneyStep from '../components/JourneyStep.jsx'
-import PhotoPanel from '../components/PhotoPanel.jsx'
-import RoleCard from '../components/RoleCard.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
-import { journey, roles, trainingSteps } from '../data/content.js'
-import trainingImage from '../assets/design/training.jpg'
-import volunteers from '../assets/design/volunteers.jpg'
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import PageHero from '../components/PageHero.jsx';
+import { vacancies } from '../data/content.js';
+import styles from './JoinPage.module.css';
+
+const directions = ['Усі напрямки', ...new Set(vacancies.map(vacancy => vacancy.direction))];
+const pageSize = 6;
 
 function JoinPage() {
+  const [query, setQuery] = useState('');
+  const [direction, setDirection] = useState('Усі напрямки');
+  const [page, setPage] = useState(1);
+  const visibleVacancies = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    return vacancies.filter(vacancy => {
+      const matchesDirection = direction === 'Усі напрямки' || vacancy.direction === direction;
+      const matchesQuery =
+        !normalizedQuery ||
+        `${vacancy.title} ${vacancy.summary} ${vacancy.direction}`.toLowerCase().includes(normalizedQuery);
+
+      return matchesDirection && matchesQuery;
+    });
+  }, [direction, query]);
+  const pageCount = Math.max(1, Math.ceil(visibleVacancies.length / pageSize));
+  const paginatedVacancies = visibleVacancies.slice((page - 1) * pageSize, page * pageSize);
+
+  function updateQuery(event) {
+    setQuery(event.target.value);
+    setPage(1);
+  }
+
+  function updateDirection(event) {
+    setDirection(event.target.value);
+    setPage(1);
+  }
+
   return (
     <>
       <PageHero variant="compact">
         <div className="eyebrow">ДОЛУЧИТИСЯ ДО КОМАНДИ</div>
-        <h1>Твій досвід<br /><span className="title-accent">потрібен тут.</span></h1>
-        <p>Військовий чи цивільний, із досвідом або на початку шляху — почни з розмови. Разом визначимо, де твої навички матимуть найбільше значення.</p>
-        <div className="page-hero__actions">
-          <ButtonLink to="#candidate-form">Заповнити анкету <span aria-hidden="true">↗</span></ButtonLink>
-        </div>
+        <h1>
+          Знайди свою <span className="title-accent">роль.</span>
+        </h1>
+        <p>
+          Доступні напрямки й демонстраційні вакансії для людей із різним досвідом. Обери роль, переглянь вимоги й
+          перевір демо-анкету.
+        </p>
       </PageHero>
-
-      <section className={`section section-dark recruiting-cover ${styles['recruiting-cover']}`}>
-        <div className="container">
-          <PhotoPanel src={volunteers} alt="Ілюстративне фото розмови команди надворі" label="ЗНАЙОМСТВО З КОМАНДОЮ / ІЛЮСТРАТИВНЕ ФОТО" className={`recruiting-cover__photo ${styles['recruiting-cover__photo']}`} />
-          <DemoNotice>Ролі та умови нижче — приклади для макета, не підтверджені вакансії. Доступність напрямів і вимоги потребують уточнення в реального рекрутера.</DemoNotice>
-        </div>
-      </section>
-
-      <section className="section container">
-        <div className={`recruiting-intro ${styles['recruiting-intro']}`}>
-          <div>
-            <SectionHeading number="01" eyebrow="ЗНАЙДИ СВІЙ НАПРЯМ" title="Команді потрібні різні навички." />
-            <div className="roles-grid roles-grid--page">
-              {roles.map((role) => <RoleCard key={role.mark} {...role} />)}
-            </div>
-          </div>
-          <div className={`recruiting-criteria ${styles['recruiting-criteria']}`}>
-            <div className={`recruiting-criteria__count ${styles['recruiting-criteria__count']}`}><span className="index">06 / ПРИКЛАДІВ РОЛЕЙ</span></div>
-            <h3 className="subheading">Що важливо на старті</h3>
-            <div className="principle-list">
-              <article><h4>Готовність навчатися</h4><p>Не все потрібно вміти одразу. Важливі послідовність, увага до зворотного зв’язку та мотивація.</p></article>
-              <article><h4>Командна відповідальність</h4><p>Уміння домовлятися, дотримуватися правил і поважати роботу інших.</p></article>
-              <article><h4>Усвідомлений вибір</h4><p>Питання про умови, здоров’я та оформлення обговорюються індивідуально. Макет не гарантує зарахування.</p></article>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="section section-dark">
         <div className="container">
-          <SectionHeading number="02" eyebrow="НАВЧАННЯ" title="Підготовка — частина шляху." description="Програма залежить від ролі й попереднього досвіду. Нижче — загальна редакційна модель знайомства з напрямом, без тактичних або технічних інструкцій." />
-          <div className="training-grid">
-            {trainingSteps.map(({ title, description }, index) => (
-              <article className="training-card" key={title}>
-                <span className="index">＋ ПІДГОТОВКА / 0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
+          <div className={`vacancy-toolbar ${styles['vacancy-toolbar']}`}>
+            <label>
+              Пошук вакансії
+              <input type="search" value={query} onChange={updateQuery} placeholder="Напрям, роль або навичка" />
+            </label>
+            <label>
+              Напрямок
+              <select value={direction} onChange={updateDirection}>
+                {directions.map(item => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className={`vacancy-count ${styles['vacancy-count']}`}>
+            ДОСТУПНО ВАКАНСІЙ: <span>{String(visibleVacancies.length).padStart(2, '0')}</span>
+          </div>
+          <div className={`vacancy-grid ${styles['vacancy-grid']}`}>
+            {paginatedVacancies.map(vacancy => (
+              <article className={`vacancy-card ${styles['vacancy-card']}`} key={vacancy.slug}>
+                <div className={`vacancy-card__top ${styles['vacancy-card__top']}`}>
+                  <span className="index">{vacancy.direction.toUpperCase()}</span>
+                  <span className={`vacancy-card__status ${styles['vacancy-card__status']}`}>ДЕМО / ДОСТУПНО</span>
+                </div>
+                <h2>{vacancy.title}</h2>
+                <p>{vacancy.summary}</p>
+                <div className={`vacancy-card__meta ${styles['vacancy-card__meta']}`}>
+                  <span>{vacancy.location}</span>
+                  <span>{vacancy.employment}</span>
+                </div>
+                <Link className="text-link" to={`/join/${vacancy.slug}`}>
+                  Детальніше про вакансію <span aria-hidden="true">↗</span>
+                </Link>
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section container">
-        <SectionHeading number="05" eyebrow="ШЛЯХ КАНДИДАТА" title="Від заявки — до своєї команди." />
-        <div className="journey-grid journey-grid--four">
-          {journey.map((step) => <JourneyStep key={step.number} {...step} />)}
-        </div>
-      </section>
-
-      <section className="section section-dark">
-        <div className={`container recruiting-form-layout ${styles['recruiting-form-layout']}`}>
-          <div className={`recruiting-form-layout__copy ${styles['recruiting-form-layout__copy']}`}>
-            <SectionHeading number="03" eyebrow="АНКЕТА КАНДИДАТА" title={<>Перший крок —<br />розповісти про себе.</>} description="Нам важливий твій досвід, а не ідеальне резюме. Обери напрям або зазнач, що ще визначаєшся." />
-            <DemoNotice label="АНКЕТА КАНДИДАТА / МАКЕТ">Цей демонстраційний макет не надсилає та не зберігає інформацію.</DemoNotice>
-            <div className={`recruiting-side-note ${styles['recruiting-side-note']}`}>
-              <span className="eyebrow">БЕЗПЕКА ІНФОРМАЦІЇ</span>
-              <p>Не вказуй місця служби, розташування, відомості про завдання або дані інших людей. Для знайомства достатньо загального опису навичок.</p>
-              <span className="index">* ОБОВ’ЯЗКОВІ ПОЛЯ МАЙБУТНЬОЇ ФОРМИ</span>
-            </div>
-          </div>
-          <div className={`recruiting-form-layout__form ${styles['recruiting-form-layout__form']}`} id="candidate-form">
-            <PhotoPanel src={trainingImage} alt="Ілюстративний кадр підготовки" label="ПІДГОТОВКА / ІЛЮСТРАТИВНИЙ КАДР" className={`recruiting-form__photo ${styles['recruiting-form__photo']}`} />
-            <DemoCandidateForm />
-          </div>
-        </div>
-      </section>
-
-      <section className="section container">
-        <div className="faq-section">
-          <div>
-            <SectionHeading number="04" eyebrow="ЗАПИТАННЯ ТА ВІДПОВІДІ" title="Важливе перед стартом." description="Зрозумілі відповіді — перший крок до усвідомленого рішення." />
-            <Link className="text-link" to="#candidate-form">Повернутися до анкети ↗</Link>
-          </div>
-          <FaqList />
+          {visibleVacancies.length === 0 && (
+            <p className={styles['empty-state']}>За цими критеріями вакансій не знайдено.</p>
+          )}
+          {pageCount > 1 && (
+            <nav className={`pagination ${styles['pagination']}`} aria-label="Сторінки вакансій">
+              <button
+                type="button"
+                aria-label="Попередня сторінка"
+                disabled={page === 1}
+                onClick={() => setPage(current => current - 1)}
+              >
+                ←
+              </button>
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map(pageNumber => (
+                <button
+                  type="button"
+                  key={pageNumber}
+                  className={page === pageNumber ? 'is-active' : ''}
+                  aria-label={`Сторінка ${pageNumber}`}
+                  aria-current={page === pageNumber ? 'page' : undefined}
+                  onClick={() => setPage(pageNumber)}
+                >
+                  {String(pageNumber).padStart(2, '0')}
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-label="Наступна сторінка"
+                disabled={page === pageCount}
+                onClick={() => setPage(current => current + 1)}
+              >
+                →
+              </button>
+            </nav>
+          )}
         </div>
       </section>
     </>
-  )
+  );
 }
 
-export default JoinPage
+export default JoinPage;

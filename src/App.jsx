@@ -6,11 +6,10 @@ import BlogPage from './pages/BlogPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import JoinPage from './pages/JoinPage.jsx'
-import NewsPage from './pages/NewsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import PartnershipPage from './pages/PartnershipPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
-import StoryPage from './pages/StoryPage.jsx'
+import VacancyPage from './pages/VacancyPage.jsx'
 
 function App() {
   return (
@@ -19,12 +18,13 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
-          <Route path="news" element={<NewsPage />} />
+          <Route path="news" element={<Navigate to="/join" replace />} />
           <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="join" element={<JoinPage />} />
+          <Route path="join/:slug" element={<VacancyPage />} />
           <Route path="recruiting" element={<Navigate to="/join" replace />} />
           <Route path="blog" element={<BlogPage />} />
-          <Route path="blog/:slug" element={<StoryPage />} />
+          <Route path="blog/:slug" element={<Navigate to="/blog" replace />} />
           <Route path="stories" element={<Navigate to="/blog" replace />} />
           <Route path="partnership" element={<PartnershipPage />} />
           <Route path="contact" element={<ContactPage />} />

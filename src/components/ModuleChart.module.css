@@ -9,7 +9,7 @@
   grid-template-columns: minmax(140px, 0.75fr) minmax(100px, 1fr) 42px;
   align-items: center;
   gap: 14px;
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 
 .module-chart__track {
@@ -36,7 +36,7 @@
 }
 
 .module-chart__row strong {
-  font: 11px var(--font-mono);
+  font: var(--text-xs) var(--font-mono);
   text-align: right;
 }
 
@@ -44,7 +44,7 @@
   .module-chart__row {
     grid-template-columns: minmax(100px, 0.8fr) minmax(60px, 1fr) 34px;
     gap: 9px;
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
 }
 
@@ -57,6 +57,6 @@
     grid-column: 2 / 4;
     display: block;
     color: var(--text-secondary);
-    font: 9px var(--font-mono);
+    font: var(--text-2xs) var(--font-mono);
   }
 }

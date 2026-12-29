@@ -1,12 +1,11 @@
 import { Link, useLocation } from 'react-router-dom'
-import { blogItems, newsItems } from '../data/content.js'
+import { vacancies } from '../data/content.js'
 import styles from './Breadcrumbs.module.css'
 
 const pageCrumbs = {
   '/about': { label: 'Про підрозділ' },
-  '/news': { label: 'Новини' },
   '/analytics': { label: 'Аналітика' },
-  '/join': { label: 'Рекрутинг' },
+  '/join': { label: 'Вакансії' },
   '/blog': { label: 'Блог' },
   '/partnership': { label: 'Партнерство' },
   '/contact': { label: 'Контакти' },
@@ -17,17 +16,13 @@ function getBreadcrumbs(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path === '/') return []
 
-  const storyMatch = path.match(/^\/blog\/([^/]+)$/)
-  if (storyMatch) {
-    const story = [...blogItems, ...newsItems].find((item) => item.slug === storyMatch[1])
-    const parent = story?.type === 'news'
-      ? { label: 'Новини', to: '/news' }
-      : { label: 'Блог', to: '/blog' }
-
+  const vacancyMatch = path.match(/^\/join\/([^/]+)$/)
+  if (vacancyMatch) {
+    const vacancy = vacancies.find((item) => item.slug === vacancyMatch[1])
     return [
       { label: 'Головна', to: '/' },
-      parent,
-      { label: story?.title ?? 'Матеріал не знайдено' },
+      { label: 'Вакансії', to: '/join' },
+      { label: vacancy?.title ?? 'Вакансію не знайдено' },
     ]
   }
 

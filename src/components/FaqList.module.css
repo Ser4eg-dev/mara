@@ -14,7 +14,7 @@
   gap: 20px;
   list-style: none;
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
@@ -42,12 +42,12 @@
   max-width: 680px;
   padding: 0 40px 20px 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 760px) {
   .faq-item summary {
     min-height: 60px;
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 }

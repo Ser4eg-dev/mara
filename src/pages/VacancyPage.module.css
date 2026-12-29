@@ -1,0 +1,50 @@
+.vacancy-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.vacancy-detail__copy h2 {
+  margin-top: 34px;
+  font-size: var(--text-2xl);
+}
+
+.vacancy-detail__copy p,
+.vacancy-detail__copy li {
+  color: var(--text-secondary);
+  font-size: var(--text-md);
+}
+
+.vacancy-detail__copy ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-left: 18px;
+}
+
+.vacancy-detail__aside {
+  position: sticky;
+  top: 120px;
+}
+
+.vacancy-detail__meta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface-section);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 1050px) {
+  .vacancy-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .vacancy-detail__aside {
+    position: static;
+  }
+}

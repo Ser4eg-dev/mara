@@ -1,21 +1,27 @@
 import styles from './SiteHeader.module.css'
 import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navigation } from '../../data/content.js'
 import BrandMark from './BrandMark.jsx'
 
 const homeSectionByPath = {
   '/about': 'about',
-  '/news': 'news',
+  '/join': 'recruiting',
   '/analytics': 'analytics',
-  '/blog': 'blog',
-  '/contact': 'contact',
+  '/contact': 'apply',
 }
 
 function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeHomeSection, setActiveHomeSection] = useState('')
-  const isHome = useLocation().pathname === '/'
+  const location = useLocation()
+  const [menuLocation, setMenuLocation] = useState(location)
+  const isHome = location.pathname === '/'
+
+  if (menuLocation !== location) {
+    setMenuLocation(location)
+    setIsMenuOpen(false)
+  }
 
   useEffect(() => {
     if (!isHome || !('IntersectionObserver' in window)) return
@@ -24,8 +30,10 @@ function SiteHeader() {
       .map((id) => document.getElementById(id))
       .filter(Boolean)
 
+    const getActivationLine = () => Math.round(window.innerHeight * 0.42)
+
     const updateActiveSection = () => {
-      const activationLine = window.innerHeight * 0.42
+      const activationLine = getActivationLine()
       const activeSection = sections.find((section) => {
         const bounds = section.getBoundingClientRect()
         return bounds.top <= activationLine && bounds.bottom > activationLine
@@ -37,8 +45,9 @@ function SiteHeader() {
     let observer
     const observeSections = () => {
       observer?.disconnect()
-      const topMargin = Math.round(window.innerHeight * 0.35)
-      const bottomMargin = Math.round(window.innerHeight * 0.55)
+      // A 1px band on the activation line, so every crossing triggers an update.
+      const topMargin = getActivationLine()
+      const bottomMargin = window.innerHeight - topMargin - 1
       observer = new IntersectionObserver(updateActiveSection, {
         rootMargin: `-${topMargin}px 0px -${bottomMargin}px 0px`,
       })
@@ -55,7 +64,10 @@ function SiteHeader() {
   }, [isHome])
 
   return (
-    <header className={`site-header ${styles['site-header']}`}>
+    <header
+      className={`site-header ${styles['site-header']}`}
+      onKeyDown={(event) => { if (event.key === 'Escape') setIsMenuOpen(false) }}
+    >
       <div className={`concept-bar ${styles['concept-bar']}`}>
         <div className={`container concept-bar__inner ${styles['concept-bar__inner']}`}>
           <span>
@@ -71,7 +83,7 @@ function SiteHeader() {
         </div>
       </div>
       <div className={`container nav ${styles['nav']}`}>
-        <NavLink className={`brand ${styles['brand']}`} to="/" aria-label="MARA — на головну" onClick={() => setIsMenuOpen(false)}>
+        <NavLink className={`brand ${styles['brand']}`} to="/" aria-label="MARA — на головну">
           <BrandMark />
           <span className={`brand-copy ${styles['brand-copy']}`}>Батальйон безпілотних систем</span>
         </NavLink>
@@ -85,18 +97,17 @@ function SiteHeader() {
                 isActive || (isHome && activeHomeSection === homeSectionByPath[to]) ? 'active' : ''
               )}
               aria-current={isHome && activeHomeSection === homeSectionByPath[to] ? 'location' : undefined}
-              onClick={() => setIsMenuOpen(false)}
             >
               {label}
             </NavLink>
           ))}
-          <NavLink className={`nav-action nav-action--mobile ${styles['nav-action']} ${styles['nav-action--mobile']}`} to="/join" onClick={() => setIsMenuOpen(false)}>Долучитися <span aria-hidden="true">↗</span></NavLink>
+          <Link className={`nav-action nav-action--mobile ${styles['nav-action']} ${styles['nav-action--mobile']}`} to="/#apply">Долучитися <span aria-hidden="true">↗</span></Link>
         </nav>
 
         <span className={`nav-locale ${styles['nav-locale']}`} aria-label="Українська мова">UA</span>
-        <NavLink className={`nav-action nav-action--desktop ${styles['nav-action']} ${styles['nav-action--desktop']}`} to="/join" onClick={() => setIsMenuOpen(false)}>
+        <Link className={`nav-action nav-action--desktop ${styles['nav-action']} ${styles['nav-action--desktop']}`} to="/#apply">
           Долучитися <span aria-hidden="true">↗</span>
-        </NavLink>
+        </Link>
 
         <button
           className={`menu-toggle ${styles['menu-toggle']}`}
@@ -111,7 +122,7 @@ function SiteHeader() {
       </div>
       <nav className={`container subnav ${styles['subnav']}`} aria-label="Швидка навігація">
         <NavLink to="/">Головна</NavLink>
-        <NavLink className={`subnav__action ${styles['subnav__action']}`} to="/join">Долучитися <span aria-hidden="true">↗</span></NavLink>
+        <Link className={`subnav__action ${styles['subnav__action']}`} to="/#apply">Долучитися <span aria-hidden="true">↗</span></Link>
       </nav>
     </header>
   )

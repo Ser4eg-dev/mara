@@ -7,7 +7,7 @@ import MonthChart from '../components/MonthChart.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import SegmentedControl from '../components/SegmentedControl.jsx'
 import StatCard from '../components/StatCard.jsx'
-import { analyticsModules, analyticsMonths } from '../data/content.js'
+import { analyticsModules, analyticsMonths, vacancies, vacancyDirections } from '../data/content.js'
 
 function AnalyticsPage() {
   const [detail, setDetail] = useState('Квартал')
@@ -29,7 +29,7 @@ function AnalyticsPage() {
 
           <div className={`stats-grid stats-grid--analytics ${styles['stats-grid--analytics']}`}>
             <StatCard value="180" unit="ГОД" description="Умовна програма підготовки" />
-            <StatCard value="06" unit="РОЛЕЙ" description="Напрями для кандидатів" />
+            <StatCard value={String(vacancies.length)} unit="ВАКАНСІЙ" description={`Демо-каталог: ${vacancyDirections.length} напрямів`} />
             <StatCard value="04" unit="МОДУЛІ" description="У структурі навчання" />
             <StatCard value="100" unit="%" description="Сума навчальних модулів" />
           </div>

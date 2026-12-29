@@ -1,11 +1,7 @@
 .candidate-form {
-  padding: 24px;
+  padding: 22px;
   border: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.candidate-form--compact {
-  padding: 21px;
+  background: var(--surface-section);
 }
 
 .candidate-form__heading {
@@ -17,22 +13,21 @@
 
 .candidate-form__heading h3 {
   margin-top: 8px;
-  font-size: 22px;
-  line-height: 1.15;
+  font-size: var(--text-xl);
 }
 
 .candidate-form__duration {
   padding: 6px 8px;
   border: 1px solid var(--border);
   color: var(--text-secondary);
-  font: 9px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
   white-space: nowrap;
 }
 
 .candidate-form__intro {
   margin-top: 12px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 
 .candidate-form fieldset {
@@ -52,7 +47,7 @@
   border-left: 2px solid var(--accent);
   background: #ffffff08;
   color: var(--text-primary);
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 
 .form-grid {
@@ -65,7 +60,7 @@
   display: grid;
   gap: 6px;
   color: var(--text-secondary);
-  font: 9px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
   letter-spacing: 0.04em;
 }
 
@@ -79,8 +74,7 @@
   border-radius: 0;
   background: var(--surface-section);
   color: var(--text-primary);
-  font: 11px Inter,
-    sans-serif;
+  font: var(--text-md) var(--font-sans);
 }
 
 .form-grid textarea {
@@ -106,7 +100,7 @@
   border: 1px dashed var(--border);
   background: transparent;
   color: var(--text-primary);
-  font: 9px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
 }
 
 .file-placeholder:disabled {
@@ -116,7 +110,7 @@
 
 .file-placeholder span {
   color: var(--text-secondary);
-  font-size: 8px;
+  font-size: var(--text-2xs);
 }
 
 .consent {
@@ -124,7 +118,7 @@
   align-items: flex-start;
   gap: 8px;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 
 .consent input {
@@ -134,7 +128,7 @@
 .candidate-form__notice {
   margin-top: 14px;
   color: var(--accent);
-  font: 8px var(--font-mono);
+  font: var(--text-2xs) var(--font-mono);
   letter-spacing: 0.06em;
 }
 
@@ -146,9 +140,4 @@
   .form-grid__wide {
     grid-column: auto;
   }
-}
-
-.candidate-form {
-  padding: 22px;
-  background: var(--surface-section);
 }

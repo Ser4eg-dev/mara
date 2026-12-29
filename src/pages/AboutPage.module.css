@@ -5,20 +5,8 @@
   gap: 58px;
 }
 
-.about-mission__photo {
-  min-height: 470px;
-}
-
 .about-mission__copy :global(.section-heading) {
   margin-bottom: 24px;
-}
-
-.about-mission__copy :global(.section-heading) h2 {
-  font-size: clamp(32px, 3.7vw, 50px);
-}
-
-.about-mission__copy :global(.muted-copy) {
-  margin-top: 18px;
 }
 
 .about-mission__copy :global(.demo-notice) {
@@ -40,12 +28,6 @@
   margin-bottom: 22px;
 }
 
-@media (max-width: 760px) {
-  .about-mission__copy :global(.section-heading) h2 {
-    font-size: 36px;
-  }
-}
-
 .about-cover {
   padding-bottom: 30px;
 }
@@ -61,10 +43,6 @@
 
 .about-mission__copy {
   max-width: 900px;
-}
-
-.about-mission__copy :global(.section-heading) h2 {
-  font-size: clamp(36px, 4vw, 56px);
 }
 
 .about-mission__motto {
@@ -91,10 +69,6 @@
 
   .about-mission__copy :global(.section-heading) {
     align-items: flex-start;
-  }
-
-  .about-mission__copy :global(.section-heading) h2 {
-    font-size: 36px;
   }
 
   .about-directions :global(.direction-card) {
